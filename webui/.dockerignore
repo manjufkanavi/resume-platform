@@ -1,0 +1,8 @@
+# Exclude host-specific files from the Docker build context.
+# node_modules contains darwin native binaries (SWC) that break in the linux container,
+# and its 450MB size was inflating context transfer to minutes. npm install inside the
+# builder fetches linux-native modules instead.
+node_modules/
+.next/
+.gitignore
+*.bak
